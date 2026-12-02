@@ -7,6 +7,6 @@
 </head>
 <body>
   <p>Opening Requester Portal…</p>
-  <script>window.location.replace('/cash_advance_supabase.html?mode=requester');</script>
+  <script>const local = new URLSearchParams(location.search).get('backend') === 'local'; window.location.replace('/cash_advance_supabase.html?mode=requester' + (local ? '&backend=local' : ''));</script>
 </body>
 </html>

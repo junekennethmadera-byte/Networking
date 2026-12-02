@@ -7,6 +7,6 @@
 </head>
 <body>
   <p>Opening Staff Portal…</p>
-  <script>window.location.replace('/cash_advance_supabase.html?mode=staff');</script>
+  <script>const local = new URLSearchParams(location.search).get('backend') === 'local'; window.location.replace('/cash_advance_supabase.html?mode=staff' + (local ? '&backend=local' : ''));</script>
 </body>
 </html>
