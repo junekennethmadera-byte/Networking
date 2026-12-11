@@ -1,2 +1,1 @@
 hihi
-pakyu mak
