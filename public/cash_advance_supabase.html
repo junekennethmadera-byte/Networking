@@ -345,7 +345,7 @@
       ).length;
       const currentMonth = new Date();
       const liq = visible.filter(r => {
-        if (r.status !== 'liquidated') return false;
+        if (!['liquidated', 'for_voucher_recorded'].includes(r.status)) return false;
         const d = new Date(r.liquidated_at || r.updated_at);
         return d.getMonth() === currentMonth.getMonth() &&
                d.getFullYear() === currentMonth.getFullYear();
