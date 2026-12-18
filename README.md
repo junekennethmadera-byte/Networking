@@ -18,27 +18,6 @@ Requester portal:
 https://liquidation-requester-jm-747aceb76ba7.herokuapp.com/cash_advance_supabase.html?mode=requester
 ```
 
-## Run from GitHub on a Treasurer PC
-
-Requires Node.js 22.5 or newer.
-
-```powershell
-git clone https://github.com/junekennethmadera-byte/Networking.git
-cd Networking
-npm install
-$env:PORTAL_MODE='staff'
-$env:LOCAL_MODE='false'
-npm start
-```
-
-Open:
-
-```text
-http://localhost:3000/cash_advance_supabase.html?mode=staff
-```
-
-Log in with the Treasurer's Supabase account. Do not create a second database on the Treasurer PC when using cloud mode; the browser continues to use the shared Supabase project.
-
 ## Roles
 
 - Financial Secretary: approve or reject cash advances and review liquidations.
@@ -47,11 +26,15 @@ Log in with the Treasurer's Supabase account. Do not create a second database on
 
 Accounts are created in Supabase Authentication. Their roles are assigned in `public.profiles` as `finsec`, `treasurer`, or `requester`.
 
-## Local network portal
+## Current network architecture
 
-The local server is a LAN host for the same Supabase-backed portal. Use the local server IP with `mode=requester` or `mode=staff`, without `backend=local`, so all roles see the same Supabase records.
-
-See [LOCAL_MODE.md](LOCAL_MODE.md) for the local server and VLAN instructions.
+There are two requester entry points: a cloud requester on Heroku and a local
+requester served from the requester laptop. Both use the same Supabase project,
+so FinSec and Treasurer see both sets of requests. The local requester must not
+use `backend=local`, because that selects a separate SQLite database. There is
+no required VLAN 40 or `192.168.40.11` central server. See
+[NETWORK_ARCHITECTURE.md](NETWORK_ARCHITECTURE.md) for the saved topology,
+URLs, and workflow.
 
 ## Development
 
@@ -60,3 +43,4 @@ npm run dev
 ```
 
 The application uses the Supabase project configured in `public/cash_advance_supabase.html`. Never place a Supabase service-role key in the browser or commit one to GitHub.
+

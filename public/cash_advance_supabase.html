@@ -122,7 +122,10 @@
   <script>
     const APP_MODE = new URLSearchParams(window.location.search).get('mode') || 'requester';
     const IS_REQUESTER_PORTAL = APP_MODE === 'requester';
-    const LOCAL_BACKEND = new URLSearchParams(window.location.search).get('backend') === 'local';
+    // Both cloud and local requester entry points must write to shared Supabase.
+    // Keep the SQLite fallback unavailable to requesters so an old URL containing
+    // backend=local cannot silently isolate their cash advances from staff.
+    const LOCAL_BACKEND = !IS_REQUESTER_PORTAL && new URLSearchParams(window.location.search).get('backend') === 'local';
     const LOCAL_SESSION_KEY = 'liquidation.local.session';
     const SUPABASE_URL = 'https://rqvmvdplgordyjgvrhzj.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_I4gfCY247UeVMhTTlV8K5w_dPQsxmXy';
