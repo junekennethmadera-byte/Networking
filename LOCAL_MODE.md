@@ -40,11 +40,12 @@ Invoke-RestMethod -Uri 'http://localhost:3000/api/auth/register' -Method Post -C
 
 ## VLAN guidance
 
-- VLAN 30 (Requesters): `192.168.30.0/24`
+- VLAN 10 (Treasurer): `192.168.10.0/24`
+- VLAN 20 (Financial Secretary): `192.168.20.0/24`
 - VLAN 40 (Local Server): `192.168.40.0/24`
 - Local server: `192.168.40.10`
-- Allow VLAN 30 to reach only the local app port.
 - Allow VLAN 10 and VLAN 20 to reach the local app port.
-- Block VLAN 30 from directly reaching VLAN 10 and VLAN 20.
+- If a separate requester VLAN is added, allow it to reach only the local app port.
+- Block staff VLANs from directly accessing each other's workstation networks.
 
 The local-to-Supabase synchronization worker is intentionally separate and must use a server-side secret stored as an environment variable. Never put a Supabase service-role key in the browser or in the repository.

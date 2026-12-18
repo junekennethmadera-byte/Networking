@@ -281,15 +281,12 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(302, {Location: LOCAL_MODE ? `${PORTAL_ENTRY}?backend=local` : PORTAL_ENTRY});
     return res.end();
   }
-  if (!LOCAL_MODE && ((PORTAL_MODE === 'requester' && url.pathname === '/staff.html') ||
-      (PORTAL_MODE === 'staff' && url.pathname === '/requester.html'))) {
-    res.writeHead(403, {'Content-Type': 'text/plain; charset=utf-8'});
-    return res.end('This portal is not available on this server.');
-  }
   const requested = url.pathname === '/cash_advance_supabase.html'
     ? '/cash_advance_supabase.html'
     : url.pathname;
-  if (!LOCAL_MODE && requested === '/cash_advance_supabase.html' && url.searchParams.get('mode') !== PORTAL_MODE) {
+  const requestedMode = url.searchParams.get('mode');
+  if (!LOCAL_MODE && requested === '/cash_advance_supabase.html' &&
+      requestedMode !== 'requester' && requestedMode !== 'staff') {
     res.writeHead(302, {Location: `/cash_advance_supabase.html?mode=${PORTAL_MODE}`});
     return res.end();
   }
