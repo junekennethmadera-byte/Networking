@@ -277,18 +277,24 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   if (url.pathname.startsWith('/api/')) return api(req, res, url);
   if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, {error: 'Method not allowed.'});
+  const validPortalModes = new Set(['requester', 'finsec', 'treasurer']);
+  const requestedMode = url.searchParams.get('mode');
   if (url.pathname === '/' || url.pathname === '/index.html') {
-    // The local server hosts the shared Supabase portal by default. The
-    // SQLite backend remains available only when backend=local is explicit.
-    res.writeHead(302, {Location: PORTAL_ENTRY});
+    // Preserve an explicitly requested role mode instead of falling back to
+    // the requester portal when a local role link is opened at the root URL.
+    const mode = validPortalModes.has(requestedMode) ? requestedMode : 'requester';
+    const target = new URL('/cash_advance_supabase.html', `http://${req.headers.host || 'localhost'}`);
+    target.searchParams.set('mode', mode);
+    const portal = url.searchParams.get('portal');
+    if (portal === 'local-requester' || portal === 'cloud-requester') target.searchParams.set('portal', portal);
+    res.writeHead(302, {Location: target.pathname + target.search});
     return res.end();
   }
   const requested = url.pathname === '/cash_advance_supabase.html'
     ? '/cash_advance_supabase.html'
     : url.pathname;
-  const requestedMode = url.searchParams.get('mode');
   if (!LOCAL_MODE && requested === '/cash_advance_supabase.html' &&
-      requestedMode !== 'requester' && requestedMode !== 'staff') {
+      !validPortalModes.has(requestedMode)) {
     res.writeHead(302, {Location: `/cash_advance_supabase.html?mode=${PORTAL_MODE}`});
     return res.end();
   }
