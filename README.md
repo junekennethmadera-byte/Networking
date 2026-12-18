@@ -21,13 +21,13 @@ https://liquidation-requester-jm-747aceb76ba7.herokuapp.com/cash_advance_supabas
 Requester portal:
 
 ```text
-https://liquidation-requester-jm-747aceb76ba7.herokuapp.com/cash_advance_supabase.html?mode=requester
+https://liquidation-requester-jm-747aceb76ba7.herokuapp.com/cash_advance_supabase.html?mode=requester&portal=cloud-requester
 ```
 
 Local requester portal (VLAN 30):
 
 ```text
-http://192.168.30.253:3000/cash_advance_supabase.html?mode=requester
+http://192.168.30.253:3000/cash_advance_supabase.html?mode=requester&portal=local-requester
 ```
 
 The FinSec link accepts only profiles with role `finsec`, the Treasurer link

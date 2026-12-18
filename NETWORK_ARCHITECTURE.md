@@ -35,10 +35,10 @@ optional; the MikroTik can route the VLANs directly when there is no switch.
 
 ## Portal URLs
 
-- Requester: `https://liquidation-requester-jm-747aceb76ba7.herokuapp.com/cash_advance_supabase.html?mode=requester`
+- Cloud requester: `https://liquidation-requester-jm-747aceb76ba7.herokuapp.com/cash_advance_supabase.html?mode=requester&portal=cloud-requester`
 - FinSec: `https://liquidation-requester-jm-747aceb76ba7.herokuapp.com/cash_advance_supabase.html?mode=finsec`
 - Treasurer: `https://liquidation-requester-jm-747aceb76ba7.herokuapp.com/cash_advance_supabase.html?mode=treasurer`
-- Local requester: `http://192.168.30.253:3000/cash_advance_supabase.html?mode=requester`
+- Local requester: `http://192.168.30.253:3000/cash_advance_supabase.html?mode=requester&portal=local-requester`
 
 The portal checks the Supabase profile role after login. A `requester` account
 cannot open either staff link; a `finsec` account cannot open the Treasurer

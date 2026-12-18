@@ -7,6 +7,11 @@
 </head>
 <body>
   <p>Opening Staff Portal…</p>
-  <script>const local = new URLSearchParams(location.search).get('backend') === 'local'; window.location.replace('/cash_advance_supabase.html?mode=staff' + (local ? '&backend=local' : ''));</script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const mode = ['finsec', 'treasurer'].includes(params.get('mode')) ? params.get('mode') : 'staff';
+    const local = params.get('backend') === 'local';
+    window.location.replace('/cash_advance_supabase.html?mode=' + mode + (local ? '&backend=local' : ''));
+  </script>
 </body>
 </html>

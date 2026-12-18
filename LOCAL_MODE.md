@@ -16,13 +16,13 @@ npm.cmd start
 Then open this on the local requester laptop:
 
 ```text
-http://localhost:3000/cash_advance_supabase.html?mode=requester
+http://localhost:3000/cash_advance_supabase.html?mode=requester&portal=local-requester
 ```
 
 Other requester devices on the same allowed network can use:
 
 ```text
-http://<local-requester-ip>:3000/cash_advance_supabase.html?mode=requester
+http://<local-requester-ip>:3000/cash_advance_supabase.html?mode=requester&portal=local-requester
 ```
 
 FinSec and Treasurer continue using the Heroku staff URL. All three entry
