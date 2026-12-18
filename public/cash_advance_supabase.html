@@ -123,6 +123,7 @@
     const params = new URLSearchParams(window.location.search);
     const APP_MODE = params.get('mode') || 'requester';
     const EXPECTED_ROLE = ['requester', 'finsec', 'treasurer'].includes(APP_MODE) ? APP_MODE : null;
+    const VALID_PORTAL_MODE = Boolean(EXPECTED_ROLE);
     const PORTAL_LABEL = params.get('portal') === 'local-requester'
       ? 'Local Requester'
       : params.get('portal') === 'cloud-requester'
@@ -255,6 +256,9 @@
     }
 
     function assertPortalRole() {
+      if (!VALID_PORTAL_MODE) {
+        throw new Error('This portal link has no assigned role. Use the dedicated FinSec, Treasurer, or Requester link.');
+      }
       const isRequester = currentProfile.role === 'requester';
       if (EXPECTED_ROLE && currentProfile.role !== EXPECTED_ROLE) {
         throw new Error(`This link is for ${PORTAL_LABEL} accounts only.`);
