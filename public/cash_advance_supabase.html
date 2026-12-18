@@ -409,8 +409,8 @@
           <td>${formatDate(r.liquidated_at || r.updated_at)}</td>
           <td><span class="status ${statusClass(r.status)}">${statusLabel(r.status)}</span></td>
           <td><button class="action" data-id="${r.id}">View</button></td>
-        </tr>`;
-      }).join('') : '<tr><td colspan="6" class="empty">No completed liquidated records.</td></tr>';
+        </tr>`
+      ).join('') : '<tr><td colspan="6" class="empty">No completed liquidated records.</td></tr>';
 
       $('#activityBody').innerHTML = activity.slice(0, 5).map(a => `
         <div class="activity-item">
