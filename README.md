@@ -6,10 +6,16 @@ Cash advance and liquidation workflow for Requesters, Financial Secretary, and T
 
 The cloud deployment uses Heroku for the web application and Supabase for authentication, database, and document storage. The Treasurer and Financial Secretary work from the same staff portal; their Supabase roles determine which workflow actions are available.
 
-Staff portal:
+Financial Secretary portal (VLAN 20):
 
 ```text
-https://liquidation-requester-jm-747aceb76ba7.herokuapp.com/cash_advance_supabase.html?mode=staff
+https://liquidation-requester-jm-747aceb76ba7.herokuapp.com/cash_advance_supabase.html?mode=finsec
+```
+
+Treasurer portal:
+
+```text
+https://liquidation-requester-jm-747aceb76ba7.herokuapp.com/cash_advance_supabase.html?mode=treasurer
 ```
 
 Requester portal:
@@ -17,6 +23,15 @@ Requester portal:
 ```text
 https://liquidation-requester-jm-747aceb76ba7.herokuapp.com/cash_advance_supabase.html?mode=requester
 ```
+
+Local requester portal (VLAN 30):
+
+```text
+http://192.168.30.253:3000/cash_advance_supabase.html?mode=requester
+```
+
+The FinSec link accepts only profiles with role `finsec`, the Treasurer link
+accepts only `treasurer`, and the Requester link accepts only `requester`.
 
 ## Roles
 

@@ -24,9 +24,9 @@ Local requester (VLAN 30) ────┘  local HTTP host ─ Internet ──�
 
 | VLAN | Role | Example network | Access |
 |---|---|---|---|
-| 10 | Treasurer | `192.168.10.0/24` | Cloud portal over HTTPS |
-| 20 | Financial Secretary | `192.168.20.0/24` | Cloud portal over HTTPS |
-| 30 | Requesters | `192.168.30.0/24` | Cloud portal over HTTPS |
+| 10 | Treasurer | `192.168.10.0/24` | Treasurer Heroku portal over HTTPS |
+| 20 | Financial Secretary | `192.168.20.0/24` | FinSec Heroku portal over HTTPS |
+| 30 | Local requester | `192.168.30.0/24` | Local requester host, shared Supabase |
 
 VLAN 40 and the planned `192.168.40.11` central server are **not required**.
 The local requester may temporarily serve the static portal from its own laptop;
@@ -36,8 +36,13 @@ optional; the MikroTik can route the VLANs directly when there is no switch.
 ## Portal URLs
 
 - Requester: `https://liquidation-requester-jm-747aceb76ba7.herokuapp.com/cash_advance_supabase.html?mode=requester`
-- FinSec/Treasurer: `https://liquidation-requester-jm-747aceb76ba7.herokuapp.com/cash_advance_supabase.html?mode=staff`
-- Local requester: `http://<local-requester-ip>:3000/cash_advance_supabase.html?mode=requester`
+- FinSec: `https://liquidation-requester-jm-747aceb76ba7.herokuapp.com/cash_advance_supabase.html?mode=finsec`
+- Treasurer: `https://liquidation-requester-jm-747aceb76ba7.herokuapp.com/cash_advance_supabase.html?mode=treasurer`
+- Local requester: `http://192.168.30.253:3000/cash_advance_supabase.html?mode=requester`
+
+The portal checks the Supabase profile role after login. A `requester` account
+cannot open either staff link; a `finsec` account cannot open the Treasurer
+link; and a `treasurer` account cannot open the FinSec link.
 
 The local requester URL uses port `3000` only for serving the page. It must not
 append `backend=local`; without that parameter the page writes to the same
