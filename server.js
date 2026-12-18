@@ -278,7 +278,9 @@ const server = http.createServer(async (req, res) => {
   if (url.pathname.startsWith('/api/')) return api(req, res, url);
   if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, {error: 'Method not allowed.'});
   if (url.pathname === '/' || url.pathname === '/index.html') {
-    res.writeHead(302, {Location: LOCAL_MODE ? `${PORTAL_ENTRY}?backend=local` : PORTAL_ENTRY});
+    // The local server hosts the shared Supabase portal by default. The
+    // SQLite backend remains available only when backend=local is explicit.
+    res.writeHead(302, {Location: PORTAL_ENTRY});
     return res.end();
   }
   const requested = url.pathname === '/cash_advance_supabase.html'

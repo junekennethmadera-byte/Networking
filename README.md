@@ -47,11 +47,11 @@ Log in with the Treasurer's Supabase account. Do not create a second database on
 
 Accounts are created in Supabase Authentication. Their roles are assigned in `public.profiles` as `finsec`, `treasurer`, or `requester`.
 
-## Local server mode
+## Local network portal
 
-Local mode is a separate fallback for a building server, not the normal cloud mode. It stores data in SQLite and files under `database/local-files/`.
+The local server is a LAN host for the same Supabase-backed portal. Use the local server IP with `mode=requester` or `mode=staff`, without `backend=local`, so all roles see the same Supabase records.
 
-See [LOCAL_MODE.md](LOCAL_MODE.md) for the local server and VLAN 40 instructions.
+See [LOCAL_MODE.md](LOCAL_MODE.md) for the local server and VLAN instructions.
 
 ## Development
 
