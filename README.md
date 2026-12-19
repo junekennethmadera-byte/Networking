@@ -2,6 +2,9 @@
 
 Cash advance and liquidation workflow for Requesters, Financial Secretary, and Treasurer.
 
+See [WORKFLOW.md](WORKFLOW.md) for the role mapping, approval sequence, and
+GitHub proof workflow.
+
 ## Cloud mode (recommended for VLAN 10 and VLAN 20)
 
 The cloud deployment uses Heroku for the web application and Supabase for authentication, database, and document storage. The Treasurer and Financial Secretary work from the same staff portal; their Supabase roles determine which workflow actions are available.
