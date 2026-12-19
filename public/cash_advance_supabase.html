@@ -65,6 +65,7 @@
     .auth-screen:before{z-index:0!important;width:100%;height:100%;inset:0;border-radius:0;filter:none;background:radial-gradient(ellipse at 76% 52%,#165dff 0%,#1433d9 22%,transparent 43%),radial-gradient(ellipse at 62% 76%,#d916d8 0%,#6c25f0 18%,transparent 42%),radial-gradient(ellipse at 18% 20%,#8c24e8 0%,transparent 35%),linear-gradient(135deg,#17134f,#241b82 48%,#071d75);opacity:.95;pointer-events:none;}
     .auth-screen:after{z-index:0!important;width:80%;height:27%;right:-8%;bottom:14%;left:auto;filter:none;border-radius:55% 0 0 55%;background:linear-gradient(150deg,transparent 8%,#123cff 25%,#0b7dff 43%,#eb19e8 62%,transparent 80%);opacity:.78;transform:rotate(-8deg);box-shadow:0 0 35px #304dff99,0 0 70px #dd20e866;pointer-events:none;}
     .auth-screen>.auth-card{display:block!important;visibility:visible!important;opacity:1!important;position:relative;z-index:10!important;border:1px solid #ffffff2b;box-shadow:0 28px 90px #05052b99;}
+    .stat-link{font:inherit;color:inherit;text-align:left;width:100%;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}.stat-link:hover{transform:translateY(-2px);box-shadow:0 8px 22px #17255412}.stat-link:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
   </style>
 </head>
 <body>
@@ -97,29 +98,46 @@
       <header class="topbar"><div class="crumb">Workspace&nbsp; / &nbsp;<strong>Dashboard</strong></div><div class="role"><span style="color:var(--muted);font-size:12px" id="loggedInUser">Viewing as</span><select id="roleSelect" aria-label="Current role" disabled><option value="Treasurer">Treasurer</option><option value="Requester">Requester</option><option value="Financial Secretary">Financial Secretary</option></select><button class="logout" id="logoutBtn">Log out</button><div class="avatar">TR</div></div></header>
       <div class="content">
         <div class="title-row"><div><p class="eyebrow" id="workspaceLabel">Treasurer workspace</p><h1 id="greeting">Good morning, Treasurer.</h1><p class="subtitle">Here’s the current state of your cash advance workflow.</p></div><button class="primary" id="newRequest">＋ New cash advance</button></div>
-        <section class="stats"><div class="stat"><div><small>Active requests</small><strong id="activeCount">0</strong></div><div class="stat-icon blue">▤</div></div><div class="stat"><div><small>Pending approvals</small><strong id="pendingCount">0</strong></div><div class="stat-icon yellow">◷</div></div><div class="stat"><div><small>Unliquidated</small><strong id="unliquidatedCount">0</strong></div><div class="stat-icon redbg">₱</div></div><div class="stat"><div><small>Liquidated this month</small><strong id="liquidatedCount">0</strong></div><div class="stat-icon green">✓</div></div></section>
+        <section class="stats"><button class="stat stat-link" data-stat-target="requests"><div><small>Active requests</small><strong id="activeCount">0</strong></div><div class="stat-icon blue">▤</div></button><button class="stat stat-link" data-stat-target="requests"><div><small>Pending approvals</small><strong id="pendingCount">0</strong></div><div class="stat-icon yellow">◷</div></button><button class="stat stat-link" data-stat-target="liquidations"><div><small>Unliquidated</small><strong id="unliquidatedCount">0</strong></div><div class="stat-icon redbg">₱</div></button><button class="stat stat-link" data-stat-target="liquidatedRecords"><div><small>Liquidated this month</small><strong id="liquidatedCount">0</strong></div><div class="stat-icon green">✓</div></button></section>
         <div class="grid">
           <section class="card" id="requests"><div class="card-header"><h2>Cash advance requests</h2><span id="requestCount">0 records</span></div><div class="table-wrap"><table class="table"><thead><tr><th>Requester</th><th>Purpose</th><th>Amount</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody id="requestBody"></tbody></table></div></section>
-          <section class="card"><div class="card-header"><h2>Workflow progress</h2><span>Live process</span></div><div class="timeline"><div class="step done"><div class="step-bullet">✓</div><div><h3>Request submitted</h3><p>Requester completes the cash advance form</p></div></div><div class="step done"><div class="step-bullet">✓</div><div><h3>FinSec review</h3><p>First-level approval and validation</p></div></div><div class="step current"><div class="step-bullet">3</div><div><h3>CM final approval</h3><p>Routes automatically after FinSec approval</p></div></div><div class="step"><div class="step-bullet">4</div><div><h3>Treasurer disbursement</h3><p>Release funds and start 7-day clock</p></div></div><div class="step"><div class="step-bullet">5</div><div><h3>Liquidation &amp; recording</h3><p>Receipts reviewed and marked recorded</p></div></div></div><div class="notice"><b>Control enabled:</b> Requesters with an overdue cash advance cannot create a new request.</div></section>
+          <section class="card"><div class="card-header"><h2>Workflow progress</h2><span>Live process</span></div><div class="timeline"><div class="step done"><div class="step-bullet">✓</div><div><h3>Request submitted</h3><p>Requester completes the cash advance form</p></div></div><div class="step done"><div class="step-bullet">✓</div><div><h3>FinSec approval</h3><p>Financial Secretary approves or rejects the request</p></div></div><div class="step current"><div class="step-bullet">3</div><div><h3>Treasurer disbursement</h3><p>Treasurer releases the approved cash advance</p></div></div><div class="step"><div class="step-bullet">4</div><div><h3>Requester liquidation</h3><p>Requester uploads the report and receipts</p></div></div><div class="step"><div class="step-bullet">5</div><div><h3>Review &amp; recording</h3><p>FinSec reviews, then Treasurer records</p></div></div></div><div class="notice"><b>Control enabled:</b> Requesters with an overdue cash advance cannot create a new request.</div></section>
         </div>
         <section class="card section" id="liquidations"><div class="card-header"><h2>Liquidation queue</h2><span>Receipts and reports needing action</span></div><div class="table-wrap"><table class="table"><thead><tr><th>Reference</th><th>Requester</th><th>Submitted</th><th>Documents</th><th>Status</th><th></th></tr></thead><tbody id="liquidationBody"></tbody></table></div></section>
+        <section class="card section" id="liquidatedRecords"><div class="card-header"><h2>Liquidated records</h2><span>Completed liquidations and voucher records</span></div><div class="table-wrap"><table class="table"><thead><tr><th>Reference</th><th>Requester</th><th>Amount</th><th>Liquidated</th><th>Status</th><th></th></tr></thead><tbody id="liquidatedBody"></tbody></table></div></section>
         <section class="card section" id="activity"><div class="card-header"><h2>Recent activity</h2><span>Latest system events</span></div><div class="activity" id="activityBody"></div></section>
       </div>
     </main>
   </div>
   <div class="modal" id="requestModal"><div class="modal-box"><div class="modal-head"><h2>New cash advance request</h2><button class="close" data-close>×</button></div><form class="form" id="requestForm"><div class="field"><label>Requester name</label><input name="name" placeholder="e.g. Maria Santos" required /></div><div class="field"><label>Amount (PHP)</label><input name="amount" type="number" min="1" placeholder="0.00" required /></div><div class="field full"><label>Purpose / activity</label><input name="purpose" placeholder="e.g. Youth conference transportation" required /></div><div class="field full"><label>Particulars *</label><div style="display:flex;gap:16px;flex-wrap:wrap;padding:8px 0"><label style="font-weight:400"><input type="checkbox" name="particulars" value="Food Expenses"> Food Expenses</label><label style="font-weight:400"><input type="checkbox" name="particulars" value="Travel Expenses"> Travel Expenses</label><label style="font-weight:400"><input type="checkbox" name="particulars" value="Office Supplies"> Office Supplies</label><label style="font-weight:400"><input type="checkbox" name="particulars" value="Others"> Others</label></div></div><div class="field"><label>Needed by</label><input name="needed" type="date" required /></div><div class="field"><label>Fund / ministry</label><select name="fund" required><option value="">Select fund / ministry</option><option>General Fund</option><option>Mission Fund</option><option>Youth Ministry</option><option>Outreach</option></select></div><div class="field full"><label>Notes (optional)</label><textarea name="notes" rows="3" placeholder="Additional details for the approvers"></textarea></div><div class="form-actions"><button type="button" class="outline" data-close>Cancel</button><button type="submit" class="primary">Submit for approval</button></div></form></div></div>
   <div class="modal" id="detailModal"><div class="modal-box"><div class="modal-head"><h2 id="detailTitle">Request details</h2><button class="close" data-close>×</button></div><div class="detail" id="detailContent"></div><div style="padding:0 23px 22px;display:grid;gap:10px">
+    <div id="liquidationFields" style="display:none">
     <div><label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px">Liquidation report *</label><input id="liquidationReport" type="file" accept=".pdf,image/*" /></div>
     <div><label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px">Receipts *</label><input id="receiptFiles" type="file" multiple accept="image/*,.pdf" /></div>
     <div><label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px">Total liquidated amount</label><input id="liquidationAmount" type="number" min="0" step="0.01" placeholder="0.00" /></div>
-    <div><label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px">Remarks</label><textarea id="liquidationRemarks" rows="2" placeholder="Optional remarks"></textarea></div>
+    <div><label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px">Remarks</label><textarea id="liquidationRemarks" rows="2" placeholder="Optional remarks"></textarea></div></div>
   </div></div></div>
   <div class="toast" id="toast"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    const APP_MODE = new URLSearchParams(window.location.search).get('mode') || 'requester';
+    const params = new URLSearchParams(window.location.search);
+    const APP_MODE = params.get('mode') || 'requester';
+    const EXPECTED_ROLE = ['requester', 'finsec', 'treasurer'].includes(APP_MODE) ? APP_MODE : null;
+    const VALID_PORTAL_MODE = Boolean(EXPECTED_ROLE);
+    const PORTAL_LABEL = params.get('portal') === 'local-requester'
+      ? 'Local Requester'
+      : params.get('portal') === 'cloud-requester'
+        ? 'Cloud Requester'
+        : APP_MODE === 'finsec'
+          ? 'Financial Secretary'
+          : APP_MODE === 'treasurer'
+            ? 'Treasurer'
+            : 'Requester';
     const IS_REQUESTER_PORTAL = APP_MODE === 'requester';
-    const LOCAL_BACKEND = new URLSearchParams(window.location.search).get('backend') === 'local';
+    // Both cloud and local requester entry points must write to shared Supabase.
+    // Keep the SQLite fallback unavailable to requesters so an old URL containing
+    // backend=local cannot silently isolate their cash advances from staff.
+    const LOCAL_BACKEND = !IS_REQUESTER_PORTAL && params.get('backend') === 'local';
     const LOCAL_SESSION_KEY = 'liquidation.local.session';
     const SUPABASE_URL = 'https://rqvmvdplgordyjgvrhzj.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_I4gfCY247UeVMhTTlV8K5w_dPQsxmXy';
@@ -198,9 +216,24 @@
       return [];
     }
 
+    function randomUuid() {
+      const webCrypto = globalThis.crypto;
+      if (webCrypto && typeof webCrypto.randomUUID === 'function') return webCrypto.randomUUID();
+      const bytes = new Uint8Array(16);
+      if (webCrypto && typeof webCrypto.getRandomValues === 'function') {
+        webCrypto.getRandomValues(bytes);
+      } else {
+        for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+      }
+      bytes[6] = (bytes[6] & 0x0f) | 0x40;
+      bytes[8] = (bytes[8] & 0x3f) | 0x80;
+      const hex = [...bytes].map(b => b.toString(16).padStart(2, '0')).join('');
+      return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+    }
+
     function newReference() {
       const date = new Date().toISOString().slice(2, 10).replaceAll('-', '');
-      const suffix = crypto.randomUUID().replaceAll('-', '').slice(0, 6).toUpperCase();
+      const suffix = randomUuid().replaceAll('-', '').slice(0, 6).toUpperCase();
       return `CA-${date}-${suffix}`;
     }
 
@@ -223,11 +256,17 @@
     }
 
     function assertPortalRole() {
+      if (!VALID_PORTAL_MODE) {
+        throw new Error('This portal link has no assigned role. Use the dedicated FinSec, Treasurer, or Requester link.');
+      }
       const isRequester = currentProfile.role === 'requester';
-      if ((IS_REQUESTER_PORTAL && !isRequester) || (!IS_REQUESTER_PORTAL && isRequester)) {
+      if (EXPECTED_ROLE && currentProfile.role !== EXPECTED_ROLE) {
+        throw new Error(`This link is for ${PORTAL_LABEL} accounts only.`);
+      }
+      if (!EXPECTED_ROLE && ((IS_REQUESTER_PORTAL && !isRequester) || (!IS_REQUESTER_PORTAL && isRequester))) {
         throw new Error(IS_REQUESTER_PORTAL
-          ? 'This online portal is for Requesters only. Use the local staff portal.'
-          : 'This local portal is for Financial Secretary and Treasurer accounts only.');
+          ? 'This link is for Requester accounts only.'
+          : 'This staff link is for Financial Secretary and Treasurer accounts only.');
       }
     }
 
@@ -342,7 +381,7 @@
       ).length;
       const currentMonth = new Date();
       const liq = visible.filter(r => {
-        if (r.status !== 'liquidated') return false;
+        if (!['liquidated', 'for_voucher_recorded'].includes(r.status)) return false;
         const d = new Date(r.liquidated_at || r.updated_at);
         return d.getMonth() === currentMonth.getMonth() &&
                d.getFullYear() === currentMonth.getFullYear();
@@ -396,6 +435,18 @@
             <td><button class="action" data-id="${r.id}">${action}</button></td>
           </tr>`;
       }).join('') : '<tr><td colspan="6" class="empty">No liquidation items in the queue.</td></tr>';
+
+      const completed = visible.filter(r => ['liquidated','for_voucher_recorded'].includes(r.status));
+      $('#liquidatedBody').innerHTML = completed.length ? completed.map(r => `
+        <tr>
+          <td><b>${escapeHtml(r.reference_no)}</b><br><small style="color:var(--muted)">${escapeHtml(r.account_title)}</small></td>
+          <td>${escapeHtml(r.requester_name)}</td>
+          <td class="amount">${money(r.amount)}</td>
+          <td>${formatDate(r.liquidated_at || r.updated_at)}</td>
+          <td><span class="status ${statusClass(r.status)}">${statusLabel(r.status)}</span></td>
+          <td><button class="action" data-id="${r.id}">View</button></td>
+        </tr>`
+      ).join('') : '<tr><td colspan="6" class="empty">No completed liquidated records.</td></tr>';
 
       $('#activityBody').innerHTML = activity.slice(0, 5).map(a => `
         <div class="activity-item">
@@ -458,6 +509,22 @@
         actions += '<button class="primary" data-action="record">Mark as recorded</button>';
       }
 
+      const needsLiquidationForm = currentProfile.role === 'requester' &&
+        ['unliquidated_cash_advance','overdue_liquidation'].includes(r.status);
+      const nextStep = r.status === 'pending_finsec_approval'
+        ? 'Next: Financial Secretary reviews this request.'
+        : r.status === 'approved_for_disbursement'
+          ? 'Next: Treasurer releases the funds.'
+          : r.status === 'unliquidated_cash_advance' || r.status === 'overdue_liquidation'
+            ? 'Next: Requester submits the liquidation report and receipts.'
+            : r.status === 'for_liquidation_approval'
+              ? 'Next: Financial Secretary reviews the liquidation documents.'
+              : r.status === 'liquidated'
+                ? 'Next: Treasurer records the completed transaction.'
+                : r.status === 'for_voucher_recorded'
+                  ? 'Workflow complete: voucher recorded.'
+                  : 'No further action is currently required.';
+
       $('#detailTitle').textContent = r.reference_no + ' · Request details';
       $('#detailContent').innerHTML = `
         <div class="detail-row"><span>Requester</span><b>${escapeHtml(r.requester_name)}</b></div>
@@ -470,9 +537,18 @@
         <div class="detail-row"><span>Status</span><span class="status ${statusClass(r.status)}">${statusLabel(r.status)}</span></div>
         <div class="detail-row"><span>Liquidation deadline</span><b>${r.liquidation_deadline || '—'}</b></div>
         ${liq ? `<div class="detail-row"><span>Liquidation amount</span><b>${money(liq.total_liquidated_amount)}</b></div>` : ''}
+        <div class="notice" style="margin:16px 0 0"><b>${escapeHtml(nextStep)}</b></div>
         <div class="detail-actions">${actions || '<span style="color:var(--muted);font-size:12px">No action required from this role.</span>'}</div>
       `;
       $('#detailContent').dataset.id = id;
+      $('#liquidationFields').parentElement.style.display = needsLiquidationForm ? 'grid' : 'none';
+      $('#liquidationFields').style.display = needsLiquidationForm ? 'grid' : 'none';
+      if (!needsLiquidationForm) {
+        $('#liquidationReport').value = '';
+        $('#receiptFiles').value = '';
+        $('#liquidationAmount').value = '';
+        $('#liquidationRemarks').value = '';
+      }
       $('#detailModal').classList.add('open');
     }
 
@@ -572,7 +648,7 @@
           const files = [...receiptInput.files, ...reportInput.files];
           for (const file of files) {
             const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-            const path = `${currentUser.id}/${id}/${liq.id}/${crypto.randomUUID()}-${safeName}`;
+            const path = `${currentUser.id}/${id}/${liq.id}/${randomUuid()}-${safeName}`;
             const { error: uploadError } = await supabaseClient.storage
               .from('cash-advance-documents')
               .upload(path, file, { upsert: false });
@@ -850,6 +926,11 @@
     };
 
     $('#newRequest').onclick = () => $('#requestModal').classList.add('open');
+
+    document.querySelectorAll('[data-stat-target]').forEach(card => {
+      card.onclick = () => document.getElementById(card.dataset.statTarget)
+        ?.scrollIntoView({behavior: 'smooth', block: 'start'});
+    });
 
     document.querySelectorAll('[data-close]').forEach(b =>
       b.onclick = () => b.closest('.modal').classList.remove('open')

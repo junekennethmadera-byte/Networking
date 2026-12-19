@@ -1,0 +1,42 @@
+name: Liquidation Flow CI
+
+on:
+  push:
+    branches: [develop]
+  pull_request:
+    branches: [develop]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Validate application and workflow proof
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Validate server syntax
+        run: node --check server.js
+
+      - name: Validate required project files
+        shell: bash
+        run: |
+          test -f server.js
+          test -f public/cash_advance_supabase.html
+          test -f public/requester.html
+          test -f public/staff.html
+          test -f WORKFLOW.md
+          grep -q "mode=finsec" README.md
+          grep -q "mode=treasurer" README.md
+          grep -q "pending_finsec_approval" WORKFLOW.md
+          grep -q "approved_for_disbursement" WORKFLOW.md

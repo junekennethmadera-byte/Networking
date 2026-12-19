@@ -277,19 +277,24 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   if (url.pathname.startsWith('/api/')) return api(req, res, url);
   if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, {error: 'Method not allowed.'});
+  const validPortalModes = new Set(['requester', 'finsec', 'treasurer']);
+  const requestedMode = url.searchParams.get('mode');
   if (url.pathname === '/' || url.pathname === '/index.html') {
-    res.writeHead(302, {Location: LOCAL_MODE ? `${PORTAL_ENTRY}?backend=local` : PORTAL_ENTRY});
+    // Preserve an explicitly requested role mode instead of falling back to
+    // the requester portal when a local role link is opened at the root URL.
+    const mode = validPortalModes.has(requestedMode) ? requestedMode : 'requester';
+    const target = new URL('/cash_advance_supabase.html', `http://${req.headers.host || 'localhost'}`);
+    target.searchParams.set('mode', mode);
+    const portal = url.searchParams.get('portal');
+    if (portal === 'local-requester' || portal === 'cloud-requester') target.searchParams.set('portal', portal);
+    res.writeHead(302, {Location: target.pathname + target.search});
     return res.end();
-  }
-  if (!LOCAL_MODE && ((PORTAL_MODE === 'requester' && url.pathname === '/staff.html') ||
-      (PORTAL_MODE === 'staff' && url.pathname === '/requester.html'))) {
-    res.writeHead(403, {'Content-Type': 'text/plain; charset=utf-8'});
-    return res.end('This portal is not available on this server.');
   }
   const requested = url.pathname === '/cash_advance_supabase.html'
     ? '/cash_advance_supabase.html'
     : url.pathname;
-  if (!LOCAL_MODE && requested === '/cash_advance_supabase.html' && url.searchParams.get('mode') !== PORTAL_MODE) {
+  if (!LOCAL_MODE && requested === '/cash_advance_supabase.html' &&
+      !validPortalModes.has(requestedMode)) {
     res.writeHead(302, {Location: `/cash_advance_supabase.html?mode=${PORTAL_MODE}`});
     return res.end();
   }

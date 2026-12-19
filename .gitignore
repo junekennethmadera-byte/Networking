@@ -1,4 +1,5 @@
 database/liquidation.db
 database/liquidation.db-shm
 database/liquidation.db-wal
+database/local-files/
 node_modules/
